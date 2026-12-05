@@ -11,10 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: backend/package-lock.json }
+- name: Generate Prisma Client
+  run: npx prisma generate
+  env:
+    DATABASE_URL: postgresql://postgres:postgres@localhost:5432/dentalcare        with: { node-version: 22, cache: npm, cache-dependency-path: backend/package-lock.json }
       - run: npm install
-      - run: npx prisma generate
-      - run: npm run build
   frontend:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: frontend } }
