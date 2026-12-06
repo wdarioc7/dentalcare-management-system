@@ -7,10 +7,16 @@ import {
 import { PassportStrategy } from "@nestjs/passport";
 import { ExtractJwt, Strategy } from "passport-jwt";
 
-const jwtSecret = process.env.JWT_SECRET;
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET;
 
-if (!jwtSecret) {
-  throw new Error("JWT_SECRET no está configurado");
+  if (!secret || secret.length < 32) {
+    throw new Error(
+      "JWT_SECRET no configurado o demasiado corto. Se requieren al menos 32 caracteres.",
+    );
+  }
+
+  return secret;
 }
 
 @Injectable()
@@ -19,7 +25,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: jwtSecret,
+      secretOrKey: getJwtSecret(),
     });
   }
 
