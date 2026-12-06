@@ -1,11 +1,116 @@
-generator client { provider = "prisma-client" output = "../src/generated/prisma" }
-datasource db { provider = "postgresql" }
 
-enum Role { ADMIN DENTIST RECEPTIONIST }
-enum AppointmentStatus { SCHEDULED CONFIRMED CHECKED_IN COMPLETED CANCELLED NO_SHOW }
-enum RecordType { CONSULTATION DIAGNOSIS TREATMENT FOLLOW_UP }
-model User { id String @id @default(uuid()) email String @unique passwordHash String fullName String role Role @default(RECEPTIONIST) active Boolean @default(true) createdAt DateTime @default(now()) appointments Appointment[] records ClinicalRecord[] }
-model Patient { id String @id @default(uuid()) documentType String documentNumber String @unique firstName String lastName String birthDate DateTime? phone String? email String? address String? emergencyContact String? allergies String? medicalAlerts String? active Boolean @default(true) createdAt DateTime @default(now()) updatedAt DateTime @updatedAt appointments Appointment[] records ClinicalRecord[] @@index([lastName, firstName]) }
-model Appointment { id String @id @default(uuid()) patientId String dentistId String? startsAt DateTime endsAt DateTime reason String? status AppointmentStatus @default(SCHEDULED) notes String? createdAt DateTime @default(now()) patient Patient @relation(fields:[patientId], references:[id]) dentist User? @relation(fields:[dentistId], references:[id]) @@index([startsAt,status]) }
-model ClinicalRecord { id String @id @default(uuid()) patientId String authorId String type RecordType @default(CONSULTATION) chiefComplaint String? findings String? diagnosis String? treatment String? prescriptions String? observations String? createdAt DateTime @default(now()) patient Patient @relation(fields:[patientId], references:[id]) author User @relation(fields:[authorId], references:[id]) @@index([patientId,createdAt]) }
-model InventoryItem { id String @id @default(uuid()) sku String @unique name String category String unit String @default("unidad") quantity Int @default(0) minQuantity Int @default(0) unitCost Decimal @default(0) expiryDate DateTime? active Boolean @default(true) updatedAt DateTime @updatedAt }
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  DENTIST
+  RECEPTIONIST
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  CONFIRMED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum RecordType {
+  CONSULTATION
+  DIAGNOSIS
+  TREATMENT
+  FOLLOW_UP
+}
+
+model User {
+  id           String          @id @default(uuid())
+  email        String          @unique
+  passwordHash String
+  fullName     String
+  role         Role            @default(RECEPTIONIST)
+  active       Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+  appointments Appointment[]
+  records      ClinicalRecord[]
+}
+
+model Patient {
+  id              String           @id @default(uuid())
+  documentType    String
+  documentNumber  String           @unique
+  firstName       String
+  lastName        String
+  birthDate       DateTime?
+  phone           String?
+  email           String?
+  address         String?
+  emergencyContact String?
+  allergies       String?
+  medicalAlerts   String?
+  active          Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  appointments    Appointment[]
+  records         ClinicalRecord[]
+
+  @@index([lastName, firstName])
+}
+
+model Appointment {
+  id        String            @id @default(uuid())
+  patientId String
+  dentistId String?
+  startsAt  DateTime
+  endsAt    DateTime
+  reason    String?
+  status    AppointmentStatus @default(SCHEDULED)
+  notes     String?
+  createdAt DateTime          @default(now())
+
+  patient Patient @relation(fields: [patientId], references: [id])
+  dentist User?   @relation(fields: [dentistId], references: [id])
+
+  @@index([startsAt, status])
+}
+
+model ClinicalRecord {
+  id            String     @id @default(uuid())
+  patientId     String
+  authorId      String
+  type          RecordType @default(CONSULTATION)
+  chiefComplaint String?
+  findings      String?
+  diagnosis     String?
+  treatment     String?
+  prescriptions String?
+  observations  String?
+  createdAt     DateTime   @default(now())
+
+  patient Patient @relation(fields: [patientId], references: [id])
+  author  User    @relation(fields: [authorId], references: [id])
+
+  @@index([patientId, createdAt])
+}
+
+model InventoryItem {
+  id         String   @id @default(uuid())
+  sku        String   @unique
+  name       String
+  category   String
+  unit       String   @default("unidad")
+  quantity   Int      @default(0)
+  minQuantity Int     @default(0)
+  unitCost   Decimal  @default(0)
+  expiryDate DateTime?
+  active     Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+}
+
