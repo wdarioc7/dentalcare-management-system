@@ -33,7 +33,7 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@nestjs/cli": "^12.0.15",
+    "@nestjs/cli": "^12.0.13",
     "@nestjs/schematics": "^11.0.0",
     "@nestjs/testing": "^11.0.0",
     "@types/bcrypt": "^6.0.0",
@@ -42,8 +42,8 @@
     "@types/node": "^22.0.0",
     "@types/passport-jwt": "^4.0.1",
     "jest": "^30.0.0",
-    "prisma": "^7.0.0",
-    "ts-jest": "^29.4.5",
+    "prisma": "^6.12.0",
+    "ts-jest": "^29.4.15",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   },
